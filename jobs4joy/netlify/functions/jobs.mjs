@@ -1,0 +1,2 @@
+import {authorized,json,searchJobs} from './_shared/core.mjs';import {getStore} from '@netlify/blobs';
+export default async req=>{if(!authorized(req))return json({error:'Incorrect password or server password not configured.'},401);if(req.method!=='GET')return json({error:'Method not allowed'},405);try{const store=getStore('jobs4joy');let data=await store.get('feed',{type:'json'});if(!data||Date.now()-data.at>3600000){data={...await searchJobs(),at:Date.now()};await store.setJSON('feed',data)}return json(data)}catch(e){return json({error:e.message},503)}};

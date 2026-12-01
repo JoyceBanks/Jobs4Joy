@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {rank,match} from '../public/match.js';
+const job={id:'1',title:'Junior Business Process Analyst',description:'SOP workflow automation Excel SQL dashboard vendor',company:'Example',location:'Houston',min:65000,max:80000};
+test('strong matches outrank senior positions',()=>assert.ok(match(job).score>match({...job,title:'Senior Business Process Analyst'}).score));test('filters low known salary and deduplicates',()=>assert.equal(rank([job,{...job,id:'2'},{...job,id:'3',title:'Data Analyst',max:50000}],60000).length,1));test('unknown and estimated pay remain visible',()=>assert.equal(rank([{...job,max:0,min:0},{...job,title:'Reporting Analyst',max:45000,estimated:true}],60000).length,2));
