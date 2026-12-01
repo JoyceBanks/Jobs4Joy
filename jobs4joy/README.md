@@ -2,7 +2,7 @@
 A single-user, mobile-first Y2K job radar. The browser demo uses clearly labeled fictional examples. Live search, daily email and Web Push require your own credentials and a published Netlify deployment. No AI API is required: fit scores use explainable keyword rules and are not hiring probabilities.
 
 ## Start here
-1. Unzip this folder. To try the demo on a computer, run `python -m http.server 8080 --directory public` from the project root and open http://localhost:8080. The demo is not a source of real jobs.
+1. Unzip this folder.. To try the demo on a computer, run `python -m http.server 8080 --directory public` from the project root and open http://localhost:8080. The demo is not a source of real jobs.
 2. Put the project folder (including netlify.toml, public, netlify and package.json) into a **private GitHub repository**. In Netlify choose Add new project > Import an existing project and connect the repository. Publish directory is `public`; no build command is required. Do not drag-and-drop only the public directory if you want live functions.
 3. In Netlify project configuration, add environment variables (Functions scope, production context) from the table below. Redeploy after changing them. Keep secrets out of GitHub and out of public files.
 4. Visit the deployed site, open Me, enter APP_PASSWORD, save, and choose Find jobs. Password stays in sessionStorage until the session closes. This is a single-user app, not full multi-user authentication. The public shell/profile is visible to anyone with the link; do not add private personal data to profile.js unless you implement site-level access controls.

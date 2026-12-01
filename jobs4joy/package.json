@@ -1,1 +1,1 @@
-{"name":"jobs4joy","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test","keys":"web-push generate-vapid-keys","dev":"npx netlify-cli dev"},"dependencies":{"@netlify/blobs":"^10.0.0","web-push":"^3.6.7"}}
+{"name":"jobs4joy","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test","keys":"web-push generate-vapid-keys","dev":"netlify dev"},"dependencies":{"@netlify/blobs":"^10.0.0","web-push":"^3.6.7"}}

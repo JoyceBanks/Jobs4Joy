@@ -1,0 +1,4 @@
+node_modules/
+.netlify/*
+!.netlify/state.json
+jobs4joy/.netlify/
