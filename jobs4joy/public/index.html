@@ -1,1 +1,131 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e7ddff"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/style.css"><title>Jobs4Joy ✿</title></head><body><main><header><div class="top"><span>✿ Jobs4Joy.exe</span><span>▁ ▢ ×</span></div><div class="hero"><div class="brand-row"><div><div class="eyebrow">YOUR PERSONAL CAREER INTERNET ✦</div><h1>Jobs<span>4</span>Joy<span class="flower">✿</span></h1><p>Good things are loading...</p><div class="ticker">✧ FIND IT. SAVE IT. GET IT. ✧</div></div><img class="joyce-logo" src="/joyce-logo.svg" alt="Joyce logo"></div></div></header><section class="stats"><div><small>IN YOUR FEED</small><b id="count">0</b></div><div><small>SAVED</small><b id="savedCount">0</b></div><div><small>APPLIED</small><b id="appliedCount">0</b></div></section><nav aria-label="App sections"><button data-tab="feed" class="active">⌂ Feed</button><button data-tab="saved">♡ Saved</button><button data-tab="tracker">✓ Tracker</button><button data-tab="settings">⚙ Me</button></nav><section id="feed" class="panel"><div class="bar"><h2>Today's radar</h2><button id="refresh" class="primary">↻ Find jobs</button></div><p id="status" role="status">Demo mode — sample jobs, not live vacancies.</p><div class="filters"><input id="search" placeholder="Search roles or companies" aria-label="Search jobs"><select id="filter" aria-label="Work arrangement"><option value="all">All locations</option><option value="remote">Remote</option><option value="local">Houston area</option></select></div><div id="jobs"></div></section><section id="saved" class="panel" hidden><h2>My favorites ♡</h2><div id="savedJobs"></div></section><section id="tracker" class="panel" hidden><h2>Application tracker</h2><p>Keep your next move organized.</p><div id="trackedJobs"></div></section><section id="settings" class="panel" hidden><h2>My career profile</h2><div id="profile"></div><label>Minimum salary ($/year)<input id="minimum" type="number" min="0" step="1000" value="60000"></label><label>Personal access password<input id="password" type="password" autocomplete="current-password" placeholder="Set in Netlify first"></label><button id="saveSettings" class="primary">Save preferences</button><hr><h2>Notifications</h2><p>Daily email is configured on the server. On iPhone, install this app on your Home Screen before enabling push.</p><button id="enablePush">Enable phone notifications</button><button id="disablePush">Disable phone notifications</button><p id="pushStatus" role="status"></p><p class="hint">Your saved jobs and application history are stored in this browser. Clearing browser data removes them.</p></section><footer><div class="footer-brand"><img class="joyce-logo small" src="/joyce-logo.svg" alt="Joyce logo"><span>MADE FOR YOUR NEXT CHAPTER ✿ VERSION 1.1</span></div></footer></main><script type="module" src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f6fc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Jobs4Joy">
+<meta name="description" content="Jobs4Joy — a personal job radar with explainable fit scores.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/style.css">
+<title>Jobs4Joy</title>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-tracker" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"/><path d="m2 2 20 20"/><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+</svg>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="brand" href="/" aria-label="Jobs4Joy home">
+      <img class="logo" src="/joyce-logo.svg" alt="joyce" width="78" height="48">
+      <span class="brand-sub">jobs<b>4</b>joy</span>
+    </a>
+    <span id="mode" class="mode-pill"><span class="dot"></span><span id="modeText">Ready</span></span>
+  </div>
+</header>
+
+<main id="main">
+  <section id="feed" class="panel" aria-labelledby="feed-title">
+    <div class="panel-head">
+      <div>
+        <p class="kicker"><svg class="icon"><use href="#i-sparkle"/></svg> Your radar</p>
+        <h1 id="feed-title">Today's matches</h1>
+      </div>
+      <button id="refresh" class="btn btn-primary" type="button"><svg class="icon"><use href="#i-refresh"/></svg><span>Find jobs</span></button>
+    </div>
+
+    <div class="stats" role="group" aria-label="Job list view">
+      <button type="button" class="stat" data-view="feed" aria-pressed="true" aria-controls="jobs"><b id="count">0</b><span>In feed</span></button>
+      <button type="button" class="stat" data-view="saved" aria-pressed="false" aria-controls="jobs"><b id="savedCount">0</b><span>Saved</span></button>
+      <button type="button" class="stat" data-view="applied" aria-pressed="false" aria-controls="jobs"><b id="appliedCount">0</b><span>Applied</span></button>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search roles or companies" aria-label="Search jobs" autocomplete="off">
+      </label>
+      <div class="segmented" id="filter" role="group" aria-label="Work arrangement">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="remote" aria-pressed="false">Remote</button>
+        <button type="button" data-filter="local" aria-pressed="false">Houston</button>
+      </div>
+    </div>
+
+    <p id="status" class="status" role="status"><svg class="icon"><use href="#i-info"/></svg><span id="statusText">Tap Find jobs to load live listings.</span></p>
+    <p id="viewSummary" class="muted small" role="status" hidden></p>
+    <div id="jobs" class="cards"></div>
+  </section>
+
+  <section id="saved" class="panel" aria-labelledby="saved-title" hidden>
+    <div class="panel-head"><div><p class="kicker"><svg class="icon"><use href="#i-heart"/></svg> Favorites</p><h1 id="saved-title">Saved jobs</h1></div></div>
+    <div id="savedJobs" class="cards"></div>
+  </section>
+
+  <section id="tracker" class="panel" aria-labelledby="tracker-title" hidden>
+    <div class="panel-head"><div><p class="kicker"><svg class="icon"><use href="#i-tracker"/></svg> Pipeline</p><h1 id="tracker-title">Application tracker</h1></div></div>
+    <div id="pipeline" class="pipeline" aria-label="Applications by status"></div>
+    <div id="trackedJobs" class="cards"></div>
+  </section>
+
+  <section id="settings" class="panel" aria-labelledby="settings-title" hidden>
+    <div class="panel-head"><div><p class="kicker"><svg class="icon"><use href="#i-user"/></svg> Me</p><h1 id="settings-title">Career profile</h1></div></div>
+
+    <div class="card profile-card" id="profile"></div>
+
+    <form class="card form" id="prefsForm">
+      <h2>Preferences</h2>
+      <label class="field"><span>Minimum salary ($/year)</span><input id="minimum" type="number" min="0" step="1000" value="60000" inputmode="numeric"></label>
+      <label class="field"><span><svg class="icon"><use href="#i-lock"/></svg> Personal access password</span><input id="password" type="password" autocomplete="current-password" placeholder="Set in Netlify first"></label>
+      <button id="saveSettings" class="btn btn-primary btn-block" type="submit">Save preferences</button>
+    </form>
+
+    <div class="card">
+      <h2>Notifications</h2>
+      <p class="muted">Daily email is configured on the server. On iPhone, add this app to your Home Screen before enabling push.</p>
+      <div class="btn-row">
+        <button id="enablePush" class="btn btn-soft" type="button"><svg class="icon"><use href="#i-bell"/></svg><span>Enable</span></button>
+        <button id="disablePush" class="btn btn-ghost" type="button"><svg class="icon"><use href="#i-bell-off"/></svg><span>Disable</span></button>
+      </div>
+      <p id="pushStatus" class="muted small" role="status"></p>
+    </div>
+
+    <p class="hint">Saved jobs and application history are stored in this browser. Clearing browser data removes them.</p>
+    <p class="version">Made for your next chapter · v1.2</p>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="App sections">
+  <button type="button" data-tab="feed" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>Feed</span></button>
+  <button type="button" data-tab="saved"><svg class="icon"><use href="#i-heart"/></svg><span>Saved</span><i class="badge" id="savedBadge" hidden></i></button>
+  <button type="button" data-tab="tracker"><svg class="icon"><use href="#i-tracker"/></svg><span>Tracker</span></button>
+  <button type="button" data-tab="settings"><svg class="icon"><use href="#i-user"/></svg><span>Me</span></button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
