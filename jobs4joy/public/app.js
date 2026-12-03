@@ -11,6 +11,7 @@ let cached = load('j4j-feed', null);
 let jobs = cached?.jobs || [];
 let password = sessionStorage.getItem('j4j-password') || '';
 let filter = 'all';
+let feedView = 'feed';
 
 const STATUSES = ['Not tracked', 'Interested', 'Applied', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
 const APPLIED = ['Applied', 'Interview', 'Offer', 'Rejected'];
@@ -170,8 +171,18 @@ function fill(id, items, emptyState) {
 function render() {
   const ranked = rank(jobs, prefs.minimum);
   const q = $('search').value.trim().toLowerCase();
-  const visible = ranked.filter(j => (j.title + ' ' + j.company).toLowerCase().includes(q) && (filter === 'all' || (filter === 'remote' && j.remote) || (filter === 'local' && !j.remote)));
-  fill('jobs', visible, empty('search', 'No matches', q || filter !== 'all' ? 'Try a different search or filter.' : 'Tap Find jobs to load fresh listings.'));
+  const appliedJobs = Object.values(tracking).filter(x => APPLIED.includes(x.status)).map(x => x.job);
+  const savedJobs = Object.values(saved);
+  // Keep every saved/tracked ID, even if two applications share a title.
+  const viewJobs = feedView === 'saved' ? savedJobs : appliedJobs;
+  const source = feedView === 'feed' ? ranked : viewJobs.map(j => rank([j], 0)[0]).filter(Boolean).sort((a,b) => b.score-a.score);
+  const visible = source.filter(j => (j.title + ' ' + j.company).toLowerCase().includes(q) && (filter === 'all' || (filter === 'remote' && j.remote) || (filter === 'local' && !j.remote)));
+  const filtered = q || filter !== 'all';
+  const emptyState = filtered ? empty('search', 'No matches', 'Try a different search or filter.') : feedView === 'saved' ? empty('heart', 'Nothing saved yet', 'Tap the heart on any job to keep it here.') : feedView === 'applied' ? empty('tracker', 'No applications yet', 'Mark a job as Applied to view it here.') : empty('search', 'No matches', 'Tap Find jobs to load fresh listings.');
+  fill('jobs', visible, emptyState);
+  for (const b of document.querySelectorAll('.stats button')) b.setAttribute('aria-pressed', String(b.dataset.view === feedView));
+  $('viewSummary').hidden = feedView === 'feed';
+  $('viewSummary').textContent = feedView === 'saved' ? `${visible.length} of ${savedJobs.length} saved jobs` : `${visible.length} of ${appliedJobs.length} applications`;
   fill('savedJobs', rank(Object.values(saved), 0), empty('heart', 'Nothing saved yet', 'Tap the heart on any job to keep it here.'));
   fill('trackedJobs', rank(Object.values(tracking).map(x => x.job), 0), empty('tracker', 'No applications tracked', 'Set a status on any job card to follow it here.'));
 
@@ -184,7 +195,7 @@ function render() {
   const savedN = Object.keys(saved).length;
   $('count').textContent = ranked.length;
   $('savedCount').textContent = savedN;
-  $('appliedCount').textContent = Object.values(tracking).filter(x => APPLIED.includes(x.status)).length;
+  $('appliedCount').textContent = appliedJobs.length;
   $('savedBadge').hidden = !savedN;
   $('savedBadge').textContent = savedN > 99 ? '99+' : savedN;
   setMode();
@@ -241,6 +252,13 @@ const onScroll = () => appbar.classList.toggle('scrolled', window.scrollY > 4);
 window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
 /* ---------- search & filter ---------- */
+for (const b of document.querySelectorAll('.stats button')) b.addEventListener('click', () => {
+  feedView = b.dataset.view;
+  $('search').value = '';
+  filter = 'all';
+  for (const x of document.querySelectorAll('#filter button')) x.setAttribute('aria-pressed', String(x.dataset.filter === filter));
+  render();
+});
 $('search').addEventListener('input', render);
 for (const b of document.querySelectorAll('#filter button')) b.addEventListener('click', () => {
   filter = b.dataset.filter;

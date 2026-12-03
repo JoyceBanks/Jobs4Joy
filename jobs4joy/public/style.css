@@ -287,3 +287,11 @@ h2{margin:0 0 10px;font-size:16px;letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
 }
+
+/* Interactive feed summary counters */
+.stats button.stat{height:36px;align-items:center;line-height:normal;transition:background-color .18s,border-color .18s,transform .18s,box-shadow .18s}
+.stats button.stat[aria-pressed="true"]{background:var(--lav-soft);border-color:var(--lav-2);color:var(--ink);box-shadow:0 0 0 1px var(--lav-soft)}
+.stats button.stat[aria-pressed="true"] span{color:#5a40c9}
+@media(hover:hover){.stats button.stat:hover{border-color:var(--lav-2);transform:translateY(-1px)}}
+.stats button.stat:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.stats button.stat{transition:none;transform:none}}

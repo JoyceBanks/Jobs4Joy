@@ -57,10 +57,10 @@
       <button id="refresh" class="btn btn-primary" type="button"><svg class="icon"><use href="#i-refresh"/></svg><span>Find jobs</span></button>
     </div>
 
-    <div class="stats" aria-label="Summary">
-      <div class="stat"><b id="count">0</b><span>In feed</span></div>
-      <div class="stat"><b id="savedCount">0</b><span>Saved</span></div>
-      <div class="stat"><b id="appliedCount">0</b><span>Applied</span></div>
+    <div class="stats" role="group" aria-label="Job list view">
+      <button type="button" class="stat" data-view="feed" aria-pressed="true" aria-controls="jobs"><b id="count">0</b><span>In feed</span></button>
+      <button type="button" class="stat" data-view="saved" aria-pressed="false" aria-controls="jobs"><b id="savedCount">0</b><span>Saved</span></button>
+      <button type="button" class="stat" data-view="applied" aria-pressed="false" aria-controls="jobs"><b id="appliedCount">0</b><span>Applied</span></button>
     </div>
 
     <div class="toolbar">
@@ -76,6 +76,7 @@
     </div>
 
     <p id="status" class="status" role="status"><svg class="icon"><use href="#i-info"/></svg><span id="statusText">Tap Find jobs to load live listings.</span></p>
+    <p id="viewSummary" class="muted small" role="status" hidden></p>
     <div id="jobs" class="cards"></div>
   </section>
 
